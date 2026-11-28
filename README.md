@@ -19,6 +19,12 @@
 
 메이트 정보는 앱(Front_Web `src/features/mates/catalog.ts`)을 따릅니다(`src/data/mates.ts`). 세계관 이름·배경 그림은 앱 운영 화면에 아직 없어 넣지 않았습니다(2026-11-28 사용자 결정).
 
+### 404 화면
+
+없는 주소는 `dist/404.html`(빌드 때 프리렌더, `noindex`, 탭 제목 「캡슐 CAPSULE · 페이지를 찾을 수 없어요」)로 나가고, Vercel은 이 파일을 404 상태로 돌려줍니다. 옛 주소 rewrite와 `/api/login-mates`는 그대로입니다. 버튼은 「홈으로」와 대표 버튼(같은 날짜 규칙, 열린 뒤 「CAPSULE 시작하기」)입니다. `vite preview`도 없는 주소에 같은 파일을 404로 돌려주고, `vite` 개발 서버는 경로를 보고 이 화면을 그립니다.
+
+「4 · 깨진 캡슐 · 4」의 숫자는 HTML 글자이고, 가운데와 주변은 three.js 장면입니다(`src/components/not-found/three/broken-capsule-scene.ts`). 앱의 캡슐 모델(`capsule-model.ts`·`capsule-shape.ts`, Front_Web `src/shared/three/`에서 그대로 복사)이 이음매에서 깨져 두 쪽으로 떠 있고, 틈에서 코어 빛이 새어 나오며, 두께 있는 껍질 파편이 바깥으로 흩어집니다. `three@0.187.0`(앱과 같은 버전)은 404에서만 늦게 불러오므로 `/` 첫 화면 JS에는 들어가지 않습니다. HTML에는 같은 장면의 정지 이미지(`src/assets/not-found/broken-capsule*.webp`)가 들어 있어 JS 전에 보이고, 3D가 첫 프레임을 그리면 겹쳐서 바뀝니다. 동작 줄이기·데이터 절약·저사양·WebGL 없음(`src/lib/realtime.ts`, 첫 화면 Live2D와 같은 판정)이면 정지 이미지만 씁니다. 장면을 바꾸면 `node scripts/build-404-still.mjs`(개발 서버 + 설치된 Chrome headless)로 정지 이미지를 다시 만듭니다.
+
 ### 첫 화면 Live2D
 
 - HTML에는 메이트 정지 그림(`chaerin-v2-hero.webp`)이 같은 구도로 들어 있고, 이것이 첫 화면의 LCP입니다. 위치는 `src/lib/live2d/view.ts`의 같은 숫자로 CSS(컨테이너 단위)와 엔진 시점(`setView`)을 함께 정해 정지 그림과 실시간 모델이 겹칩니다.
@@ -78,7 +84,7 @@ Mixpanel은 페이지 방문, 지정한 버튼·데모 이벤트를 수집합니
 - Pretendard 기반 Capsule UI: 자체 호스팅 서브셋. 라이선스는 `public/fonts/LICENSE.txt`.
 - Hahmlet 기반 Capsule Story: 포인트 문구용 WOFF2 서브셋으로 별도 이름을 사용합니다. SIL OFL 1.1은 `public/fonts/Hahmlet-OFL.txt`. 원본 TTF는 배포하지 않습니다.
 - 앱 아이콘: `public/favicon.svg`는 로고 v2 심볼(Front_Web `design/brand/capsule-logo-2026-11-22-v2/capsule-symbol-color.svg`와 같은 파일)입니다. `favicon.ico`(16·32·48), `apple-touch-icon.png`(180, iOS가 모서리를 깎으므로 타일 색으로 꽉 채움), `icon-192.png`·`icon-512.png`·`icon-maskable-512.png`와 `site.webmanifest`는 `node scripts/build-icons.mjs`가 설치된 Chrome(headless)으로 이 SVG에서 다시 만듭니다(새 의존성 없음, `CHROME=` 경로 지정 가능).
-- OG 이미지: 히어로 가로 포스터·화이트 로고 v2·페이지 제목을 HTML로 합성한 `public/images/capsule-og.jpg`(1200×630).
+- OG 이미지: `public/images/capsule-og-v2.jpg`(1200×630). 컬러 로고 v2·첫 화면 제목·채린 통화 화면과 서도현 작은 창을 HTML로 합성하고 `node scripts/build-og.mjs`(설치된 Chrome headless + macOS `sips` JPEG)로 다시 만듭니다. 공유 서비스 캐시 때문에 그림이 바뀌면 파일 이름의 버전을 올립니다.
 
 글꼴 관련 스크립트는 `scripts/subset-font.py`, `scripts/subset-story-font.py`입니다. 포인트 문구 목록은 `scripts/story-font-text.txt`에서 관리합니다.
 

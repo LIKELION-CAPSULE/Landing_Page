@@ -38,3 +38,28 @@ test('the CTA phase is decided in the browser, not baked into the HTML', { skip:
   assert.ok(!/<html[^>]*data-cta-phase/.test(html))
   assert.match(html, /data-active="pending"/)
 })
+
+test('phone or PC is decided in the browser too (app rule), not baked into the HTML', { skip: !built && 'dist/index.html not built' }, () => {
+  assert.match(html, /setAttribute\('data-device'/)
+  assert.match(html, /\(pointer: coarse\) and \(hover: none\)/)
+  assert.ok(!/<html[^>]*data-device/.test(html))
+})
+
+const notFoundFile = new URL('../dist/404.html', import.meta.url)
+test('404.html: the not-found page, prerendered, noindex, without the landing\'s canonical and structured data', { skip: !existsSync(notFoundFile) && 'dist/404.html not built' }, () => {
+  const page = readFileSync(notFoundFile, 'utf8')
+  assert.match(page, /<title>캡슐 CAPSULE · 페이지를 찾을 수 없어요<\/title>/)
+  assert.match(page, /<meta name="robots" content="noindex" \/>/)
+  assert.match(page, /<div id="root" data-page="not-found">/)
+  assert.match(page, /<h1>이 페이지를 찾을 수 없어요<\/h1>/)
+  assert.match(page, /href="\/">홈으로<\/a>/)
+  assert.match(page, /CAPSULE 시작하기/)
+  assert.match(page, /setAttribute\('data-cta-phase'/)
+  assert.match(page, /setAttribute\('data-device'/)
+  assert.ok(!page.includes('rel="canonical"'))
+  assert.ok(!page.includes('application/ld+json'))
+  assert.ok(!/<link rel="preload" as="image"[^>]*fetchpriority/.test(page))
+  assert.ok(!page.includes('<!--app-html-->'))
+  // The 3D scene's still image is in the HTML (shown before JavaScript, and whenever the 3D cannot run).
+  assert.match(page, /<img class="nf-still" src="\/assets\/broken-capsule-[^"]+\.webp" srcSet="[^"]+ 1760w, [^"]+broken-capsule@2x-[^"]+\.webp 3520w"/)
+})
