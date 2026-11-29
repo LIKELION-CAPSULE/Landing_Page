@@ -7,8 +7,8 @@
 
 /** Logo v2 capsule: thickness / length = 159.90 / 364.04. */
 export const CAPSULE_ASPECT = 159.9 / 364.04
-/** Logo v2 seam: ellipse centre sits 21.34 of 182.02 along the axis from the centre, toward the short half. */
-export const CAPSULE_SEAM_OFFSET = 21.34 / 182.02
+/** The 3D capsule's two halves are 1:1 — the seam sits exactly at the centre (the logo SVG keeps its own off-centre seam). */
+export const CAPSULE_SEAM_OFFSET = 0
 /** Seam position on the unit-length capsule axis (+x is the tinted half). */
 export const CAPSULE_SEAM_X = CAPSULE_SEAM_OFFSET * 0.5
 
