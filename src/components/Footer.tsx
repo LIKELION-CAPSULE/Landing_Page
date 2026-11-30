@@ -17,7 +17,7 @@ export default function Footer() {
             <div className="site-footer__contact">
               <img className="site-footer__logo" src={logo} width="160" height="37" alt="CAPSULE" draggable={false} />
               <a href={INSTAGRAM_URL}>인스타그램 @{INSTAGRAM_HANDLE}</a>
-              <a href="mailto:capsulestudywithme@gmail.com">capsulestudywithme@gmail.com</a>
+              <a href="mailto:contact@capsule.ai.kr">contact@capsule.ai.kr</a>
             </div>
             <div className="site-footer__legal">
               <nav className="site-footer__links" aria-label="약관">
