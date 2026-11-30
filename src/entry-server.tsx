@@ -22,7 +22,7 @@ export const facts = {
   beta: BETA_FACTS.map(fact => ({ label: fact.label, value: fact.value })),
   mates: MATES.map(mate => ({ id: mate.id, name: mate.fullName, introduction: mate.introduction, rating: mate.rating })),
   instagram: INSTAGRAM_URL,
-  email: 'capsulestudywithme@gmail.com',
+  email: 'contact@capsule.ai.kr',
   // Only a real production app address goes into the structured data.
   appUrl: APP_READY && APP_TARGET ? new URL(APP_TARGET).origin + '/' : null,
 }
