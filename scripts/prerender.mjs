@@ -19,7 +19,7 @@ const organization = {
   '@type': 'Organization',
   '@id': `${SITE}#organization`,
   name: '캡슐 CAPSULE',
-  alternateName: 'CAPSULE',
+  alternateName: ['CAPSULE', '캡슐 AI', 'CAPSULE AI'],
   url: SITE,
   logo: `${SITE}favicon.svg`,
   email: facts.email,
